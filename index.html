@@ -10,9 +10,9 @@
   is today. The four passages that waited on fixes are settled: share folders are
   swept, blocks relock on sleep and screen lock, File > Stop Keeping a Copy ends the
   Markdown copy, and a note's attachment files go with it on every path, including
-  the thirty-day sweep. The Bibliome and AI-connector
-  sections stay held back until their own LAUNCH gates clear (Notesmith release,
-  privatenote-mcp on PyPI) — see the git history for that drafted text.
+  the thirty-day sweep. 2026-12-20: the AI connector section added, checked against
+  Mac 1.2.5 (95), commit 17f710b6 (AgentNotesConnector.swift, SettingsView.swift,
+  NotesModel.swift, AgentReads.swift, AISettingsPane.swift).
 -->
 <style>
   :root { color-scheme: light dark; }
@@ -37,7 +37,7 @@
 <body>
 
 <h1>Notesmith</h1>
-<p class="updated">Privacy policy and support. Last updated September 16, 2026.</p>
+<p class="updated">Privacy policy and support. Last updated December 20, 2026.</p>
 <nav><a href="#privacy">Privacy policy</a> · <a href="#check">Check it yourself</a> · <a href="#support">Support</a></nav>
 
 <p>Notesmith is a note app for Mac, iPhone and iPad. It has no account and no server, and the app
@@ -266,6 +266,45 @@ can use it at any time.</p>
   change or delete anything. A web link in a note opens in your browser only when you click it.</li>
 </ul>
 
+<h3 id="ai-connector">AI apps and the connector</h3>
+<p>This is on the Mac only. Notesmith includes a connector, Agent Notes, that lets an AI app such as
+Claude, ChatGPT, Gemini or LM Studio work with your notes. No app can reach them until you add the
+connector to that app yourself. Then, when an app connects, Notesmith asks first: Don't Allow, Allow
+Once, Allow While It Runs, and for some apps Always Allow. If you don't answer, it is refused.
+Settings &gt; Connections lists the apps you always allowed, and you can remove one there. The
+connector runs on your Mac, answers only while Notesmith is open, and makes no network
+connections. What an app does with what it receives is up to that app:
+most send it to their own model in the cloud, under their own privacy policy, and some run a model
+on your Mac.</p>
+<p>Settings &gt; Connections has a switch for each thing an app can do:</p>
+<ul>
+  <li>Let a connected agent search and read your notes is on unless you turn it off. A connected app
+  can then search your notes and read any note in full, with its notebook, tags and dates. It can't
+  see a note marked <a href="#never-share">Never Share with AI</a>, and a locked block is never sent.
+  With the switch off, the app is told it isn't allowed to look.</li>
+  <li>Hide keys and passwords from agents is on unless you turn it off. API keys, tokens, private
+  keys and anything labelled as a password then reach an app as [hidden key]. Your notes keep them as
+  written.</li>
+  <li>Let a connected agent add replies to your notes is off until you turn it on. An app can then
+  add a reply at the end of a note it can read, dated, marked as written by AI and named after the
+  app. It can't change or delete anything you wrote, and you can delete a reply like any other
+  text.</li>
+  <li>Let a connected agent suggest where notes go is off until you turn it on. An app can then
+  suggest a notebook for a note it can read. Nothing moves: its suggestions wait under File &gt;
+  Review Filing Suggestions, and only the notes you tick there are filed. Suggestions are not kept
+  when you quit.</li>
+  <li>Let a connected agent keep notes of its own is off until you turn it on. An app can then write
+  notes of its own, listed under Agent Notes. They are kept in a separate database on your Mac and
+  don't go to your other devices through Sync. Your own notes are opened read only for this, so an
+  app can't change or delete them. When an app rewrites one of its notes, the earlier version is
+  kept and you can restore it. Turning the switch off leaves the agent notes in place.</li>
+</ul>
+<p>With Use AI features off in Settings &gt; AI, the connector refuses everything an app asks except whether Notesmith is there.
+Settings &gt; Connections also shows which apps have connected and since when, and how many of your
+notes have been sent to them (see <a href="#read-log">What an AI app has read</a>). If Bibliome is
+installed, an app can also ask Bibliome about your PDF library through the same connector. That
+reaches your PDFs, not your notes, and Bibliome's own privacy policy covers it.</p>
+
 <h3 id="apple">Apple features inside Notesmith</h3>
 <ul>
   <li>Writing Tools work in Notesmith's editor. Apple decides where the text is processed. That can be
@@ -428,7 +467,7 @@ hearing from any nearby Notesmith device that asks to pair.</p>
 <pre><code>~/Library/Containers/com.langberg.privatenote/Data/Library/Application Support/PrivateNote</code></pre>
 <p>Your library database, your attachments and the performance log are there.</p>
 
-<h3>What an AI app has read</h3>
+<h3 id="read-log">What an AI app has read</h3>
 <p>If you use the connector, Settings &gt; Connections shows under What has been read how many notes
 have been sent to a connected app, counting every search result and every repeat, and the titles of
 recent ones. The connector writes this record itself, so if it can't write it, the list stays
